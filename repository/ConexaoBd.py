@@ -7,7 +7,7 @@ import sqlite3
 
 class ConexaoModel():
     def __init__(self):
-        self.diretorio_ = r"C:\Users\nazir\OneDrive\Documentos\Projeto To-Do-List\To-do-list\repository\banco.db"
+        self._diretorio = r"C:\Users\nazir\OneDrive\Documentos\Projeto To-Do-List\To-do-list\repository\banco.db"
 
 
     def Conectar(self):
