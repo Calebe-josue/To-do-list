@@ -1,5 +1,5 @@
 from fastapi import APIRouter,HTTPException
-from pydantic import BaseModel
+
 
 """Criação completa das rotas da minha API"""
 

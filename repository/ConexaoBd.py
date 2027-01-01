@@ -26,28 +26,32 @@ class ConexaoModel():
         return dados    
     
 
-    def InserirTarefas(self, titulo: str, autor: str):
+    def InserirTarefas(self, nome: str, prioridade: str, descricao: str):
         conexao, cursor = self._database.Conectar()
         cursor.execute(
-            "INSERT INTO tarefas (titulo, autor) VALUES (?, ?)",
-            (titulo, autor),
+            "INSERT INTO tarefas (nome, prioridade, descricao) VALUES (?, ?, ?)",
+            (nome, prioridade, descricao),
         )
         conexao.commit()
         conexao.close()
 
 
-    def atualizar_Tarefas(self, id: int, titulo: str, autor: str):
+    def atualizar_Tarefas(self, id: int, nome: str, prioridade: str, descricao: str):
         conexao, cursor = self._database.Conectar()
         cursor.execute(
-            "UPDATE tarefas SET titulo = ?, autor = ? WHERE id = ?",
-            (titulo, autor, id),
+            "UPDATE tarefas SET nome = ?, prioridade = ?, descricao = ? WHERE id = ?",
+            (nome, prioridade, descricao, id),
         )
+        
         conexao.commit()
         conexao.close()
-
+        return cursor.rowcount
+        
+        
 
     def deletar_Tarefas(self, id: int):
         conexao, cursor = self._database.Conectar()
         cursor.execute("DELETE FROM tarefas WHERE id = ?", (id,))
         conexao.commit()
         conexao.close()
+        return cursor.rowcount
