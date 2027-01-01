@@ -1,20 +1,31 @@
 from fastapi import APIRouter,HTTPException
 from pydantic import BaseModel
 
-"""Crição e validação completa das rotas e dados de entrada da minha API"""
+"""Criação completa das rotas da minha API"""
 
 
 router = APIRouter()
 
-@router.get
+@router.get("/tarefas")
 def obter_tarefas():
-    try:
+    pass
 
 
+@router.get("/tarefas/{id}")
+def obter_tarefasId():
+    pass
 
-    
-@router.put
+ 
+@router.put("/tarefas/{id}")
+def alterar_tarefa():
+    pass
 
-@router.post
 
-@router.delete
+@router.post("/tarefas")
+def criar_tarefa():
+    pass
+
+
+@router.delete("/tarefas/{id}")
+def deletar_tarefa():
+    pass
