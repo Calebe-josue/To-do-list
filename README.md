@@ -1,77 +1,79 @@
-# To-Do List em Python
+# TaskFlow API
 
-Uma aplicação de linha de comando para gerenciamento de tarefas, construída com **Python**.
-Permite adicionar, remover, concluir tarefas e visualizar histórico de tarefas concluídas, utilizando **POO** e **persistência em arquivo JSON**.
+API REST para gerenciamento de tarefas, desenvolvida com **Python e FastAPI**, utilizando SQLite para persistência de dados.
 
----
+O projeto tem como objetivo consolidar conhecimentos em desenvolvimento backend, construção de APIs REST, organização de código em camadas e operações CRUD.
+
+## Tecnologias utilizadas
+
+- **Python** — linguagem de programação.
+- **FastAPI** — framework para construção da API.
+- **Pydantic** — validação e estruturação de dados.
+- **SQLite** — banco de dados relacional.
+- **Postman** — ferramenta para testes das requisições HTTP.
+- **Git e GitHub** — versionamento e gerenciamento do código.
 
 ## Funcionalidades
 
-* Adicionar novas tarefas
-* Listar tarefas pendentes
-* Concluir tarefas
-* Remover tarefas
-* Visualizar histórico de tarefas concluídas
-* Persistência de dados em arquivo JSON
+A API permite realizar as principais operações de gerenciamento de tarefas:
 
----
+- Criar novas tarefas.
+- Listar todas as tarefas cadastradas.
+- Buscar uma tarefa pelo seu ID.
+- Atualizar tarefas existentes.
+- Excluir tarefas pelo ID.
+- Persistir informações utilizando SQLite.
 
-## Pré-requisitos
+## Endpoints
 
-* Python 3.8 ou superior
-* Sistema operacional: Windows, Linux ou macOS
-
----
-
-## Como usar
-
-1. Clone o repositório:
-
-```bash
-git clone https://github.com/Calebe-josue/To-do-list.git
-cd To-do-list
-```
-
-2. Execute o programa principal:
-
-```bash
-python main.py
-```
-
-3. Siga o menu interativo no terminal para adicionar, remover ou concluir tarefas.
-
----
+| Método | Endpoint | Descrição |
+|---|---|---|
+| GET | `/tarefas` | Lista todas as tarefas |
+| GET | `/tarefas/{id}` | Busca uma tarefa específica |
+| POST | `/tarefas` | Cadastra uma nova tarefa |
+| PUT | `/tarefas/{id}` | Atualiza uma tarefa |
+| DELETE | `/tarefas/{id}` | Exclui uma tarefa |
 
 ## Estrutura do projeto
 
-```
-To-do-list/
-│
-├─ arquivo.py             # Classe Todolist e métodos para manipulação de tarefas
-├─ funções.py             # Funções auxiliares (ex: cabecalho)
-├─ main.py                # Menu principal e interação com o usuário
-└─ README.md              # Documentação do projeto
-```
+O projeto utiliza uma separação de responsabilidades em camadas:
 
----
+- **Routes:** responsável por receber e direcionar as requisições HTTP.
+- **Service:** concentra a lógica de negócio e o processamento das operações.
+- **Repository:** responsável pela comunicação com o banco de dados.
 
-## Exemplo de uso
+Essa organização busca facilitar a manutenção, a compreensão e a evolução da aplicação.
 
-```text
-==== Lista de Tarefas ====
-1 - Comprar leite
-2 - Estudar Python
+## Modelo de dados
 
-Digite a ação desejada:
-[1] Adicionar tarefa
-[2] Remover tarefa
-[3] Concluir tarefa
-[4] Visualizar histórico
-[5] Sair
-```
+As tarefas possuem os seguintes atributos:
 
----
+| Campo | Tipo | Descrição |
+|---|---|---|
+| id | Integer | Identificador único |
+| nome | String | Nome da tarefa |
+| prioridade | String | Prioridade da tarefa |
+| descricao | String | Descrição da tarefa |
+
+Os identificadores são gerados pelo banco de dados.
+
+## Testes
+
+As requisições HTTP são realizadas e verificadas utilizando o **Postman**, permitindo testar os endpoints, os métodos HTTP e os códigos de resposta da API.
+
+## Objetivos de aprendizado
+
+Este projeto faz parte da minha evolução em desenvolvimento backend, com foco em:
+
+- Construção de APIs REST.
+- Manipulação de métodos HTTP.
+- Validação de dados com Pydantic.
+- Integração entre Python e banco de dados.
+- Separação de responsabilidades.
+- Tratamento de exceções e códigos de status HTTP.
+- Desenvolvimento e testes de aplicações backend.
 
 ## Autor
 
-**Calebe Josué** – [GitHub](https://github.com/Calebe-josue)
+**Calebe Josué**
+
